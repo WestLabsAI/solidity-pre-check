@@ -1,0 +1,12 @@
+{
+  "name": "solidity-pre-check",
+  "version": "0.1.0",
+  "description": "Free pattern check for Solidity contracts – not an audit",
+  "license": "MIT",
+  "author": "Krypto-Vorsorgemappe",
+  "homepage": "https://kryptovorsorgemappe.de/vorabcheck/en/",
+  "bin": { "solidity-pre-check": "check.js" },
+  "scripts": { "test": "node test.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "solc": "0.8.28" }
+}
