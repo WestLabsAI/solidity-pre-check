@@ -24,6 +24,7 @@ A short list of things to check by hand. The script covers only some of them (ma
 - [ ] No `delegatecall` to addresses a user can influence (*script flags every delegatecall*)
 - [ ] Tokens: return values of `transfer`/`transferFrom` handled (use a safe wrapper)
 - [ ] Oracles: stale or manipulated prices considered; no spot price from a single pool
+- [ ] No `selfdestruct` in new code (deprecated, behaviour changed with Cancun) (*script*)
 
 ## Time and randomness
 - [ ] `block.timestamp` only where seconds of drift do not matter (*script flags every use*)
@@ -33,4 +34,7 @@ A short list of things to check by hand. The script covers only some of them (ma
 - [ ] Tests for every revert path, not only the happy path
 - [ ] Fuzz or invariant tests for arithmetic and balances
 - [ ] Run a mature analyzer (Slither, Aderyn) and review every hit
+- [ ] Deployment script reviewed: constructor arguments, owner address, network
 - [ ] For contracts that hold real money: an audit
+
+The same list with a one-line reason per point: https://kryptovorsorgemappe.de/vorabcheck/en/checklist.html
