@@ -2,7 +2,7 @@
 
 `Spardose.sol` is a contract we wrote ourselves with four deliberately planted bugs. It is not deployed anywhere and must not be used. German identifiers: *Spardose* = piggy bank, *besitzer* = owner, *guthaben* = balance, *betrag* = amount, *ziel* = target.
 
-The review of the raw hits below was done by an AI system, not by a human auditor. This is not an audit.
+The review of the raw hits below was done without a human auditor. This is not an audit.
 
 ## Raw output
 

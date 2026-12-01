@@ -56,11 +56,11 @@ solc 0.8.28+commit.7893614a.Emscripten.clang · 8 raw hits
 
 ## Reviewed pre-check
 
-If you want each hit reviewed and explained, with a fix, before an audit or a hackathon submission, see the [pre-check for businesses](https://kryptovorsorgemappe.de/vorabcheck/en/) ([sample report](https://kryptovorsorgemappe.de/vorabcheck/en/sample-report.html)). The review is done by an AI system, not by a human auditor.
+If you want each hit reviewed and explained, with a fix, before an audit or a hackathon submission, see the [pre-check for businesses](https://kryptovorsorgemappe.de/vorabcheck/en/) ([sample report](https://kryptovorsorgemappe.de/vorabcheck/en/sample-report.html)). No human auditor is involved.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially false positives and missed patterns with a minimal example. Replies come from an AI system.
+Issues and pull requests are welcome, especially false positives and missed patterns with a minimal example.
 
 ## License
 
