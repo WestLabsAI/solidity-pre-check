@@ -13,7 +13,7 @@ node check.js MyContract.sol --json
 npm test
 ```
 
-Requires Node.js 18 or newer. The compiler version is pinned to solc 0.8.28 in `package.json`. Single files only; imports are not resolved yet.
+Requires Node.js 18 or newer. The compiler version is pinned to solc 0.8.28 in `package.json`. Single files only; imports are not resolved yet. Inheritance is followed within the same file: state variables and owner checks of a base contract count for the contracts that inherit from it (see `examples/Inherited.sol`). Base contracts pulled in via `import` are not seen.
 
 ## What it looks for
 
@@ -34,6 +34,7 @@ Requires Node.js 18 or newer. The compiler version is pinned to solc 0.8.28 in `
 - Errors in business logic (a wrong formula, a wrong order of steps that is not a known pattern)
 - Economic attacks: price manipulation, flash loans, oracle risks, MEV
 - Risks in third-party contracts your code calls, and in upgrade mechanisms
+- Problems that only appear through base contracts in other files (imports), or through what a modifier actually checks: any modifier counts as a caller check
 - Any pattern not in the table above
 
 Mature tools know far more patterns. Use them: [Slither](https://github.com/crytic/slither), [Aderyn](https://github.com/Cyfrin/aderyn), [Mythril](https://github.com/Consensys/mythril). This script exists because it runs anywhere Node runs, with no Python and no native build.

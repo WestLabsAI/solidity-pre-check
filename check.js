@@ -67,15 +67,18 @@ for (const [file, q] of Object.entries(output.sources)) {
     if (p.literals.some(l => l.includes('^') || l.includes('>'))) add('floating-pragma', 'info', p, 'Compiler version not pinned (' + p.literals.slice(1).join('') + ').');
   }
 
-  for (const contract of find(ast, n => n.nodeType === 'ContractDefinition')) {
-    const state = new Map(find(contract, n => n.nodeType === 'VariableDeclaration' && n.stateVariable).map(v => [v.id, v.name]));
+  const contracts = new Map(find(ast, n => n.nodeType === 'ContractDefinition').map(c => [c.id, c]));
+  for (const contract of contracts.values()) {
+    // Own contract plus base contracts from the same file (inheritance); bases from imports are not resolved
+    const family = (contract.linearizedBaseContracts || [contract.id]).map(id => contracts.get(id)).filter(Boolean);
+    const state = new Map(family.flatMap(c => find(c, n => n.nodeType === 'VariableDeclaration' && n.stateVariable)).map(v => [v.id, v.name]));
     const refState = n => {
       const ids = find(n, x => x.nodeType === 'Identifier' && state.has(x.referencedDeclaration));
       return ids.length ? ids[0] : null;
     };
         // State variables compared against msg.sender or tx.origin anywhere = permission variables
     const permissioned = new Set();
-    for (const b of find(contract, n => n.nodeType === 'BinaryOperation' && (n.operator === '==' || n.operator === '!='))) {
+    for (const b of family.flatMap(c => find(c, n => n.nodeType === 'BinaryOperation' && (n.operator === '==' || n.operator === '!=')))) {
       const sides = [b.leftExpression, b.rightExpression];
       if (sides.some(s => isMember(s, 'msg', 'sender') || isMember(s, 'tx', 'origin'))) {
         for (const s of sides) if (s.nodeType === 'Identifier' && state.has(s.referencedDeclaration)) permissioned.add(s.referencedDeclaration);
